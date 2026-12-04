@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3efe7">
+<meta name="description" content="Selected engineering work by Aryan Chawan, covering mechanical design, simulation, controls, and hands-on builds.">
+<title>Aryan Chawan — Engineering Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='7'%20fill='%23bd412b'/%3E%3Ctext%20x='20'%20y='26'%20text-anchor='middle'%20font-family='sans-serif'%20font-size='17'%20font-weight='bold'%20fill='white'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./flow.css"><script src="./navigation.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell top-inner">
+<a class="identity" href="./" aria-label="Aryan Chawan home"><span>AC</span> Aryan Chawan</a>
+<nav aria-label="Main navigation"><details class="category-menu"><summary>Longhorn Racing</summary><div class="project-options"><a href="./paddle-shifters.html">Paddle shifters</a><a href="./engine-mounting.html">Engine mounting and removal</a><a href="./rear-chassis.html">Rear chassis load analysis</a></div></details><details class="category-menu"><summary>Siemens</summary><div class="project-options"><a href="./propeller.html">One model, three propeller layouts</a></div></details><details class="category-menu"><summary>Personal Projects</summary><div class="project-options"><a href="./sim.html">DIY force-feedback racing simulator</a></div></details><details class="category-menu"><summary>High School Projects</summary><div class="project-options"><a href="./robot.html">2026 REBUILT robot</a><a href="./tsa-drone.html">TSA Drone Challenge</a></div></details><a href="#contact">Contact</a></nav>
+<details class="mobile-project-menu"><summary>Navigate</summary><nav aria-label="Mobile navigation"><details class="category-menu"><summary>Longhorn Racing</summary><div class="project-options"><a href="./paddle-shifters.html">Paddle shifters</a><a href="./engine-mounting.html">Engine mounting and removal</a><a href="./rear-chassis.html">Rear chassis load analysis</a></div></details><details class="category-menu"><summary>Siemens</summary><div class="project-options"><a href="./propeller.html">One model, three propeller layouts</a></div></details><details class="category-menu"><summary>Personal Projects</summary><div class="project-options"><a href="./sim.html">DIY force-feedback racing simulator</a></div></details><details class="category-menu"><summary>High School Projects</summary><div class="project-options"><a href="./robot.html">2026 REBUILT robot</a><a href="./tsa-drone.html">TSA Drone Challenge</a></div></details><a href="#contact">Contact</a></nav>
+</details></div></header>
+<main id="main">
+<section class="hero shell" aria-labelledby="intro">
+<div class="hero-copy">
+<p class="eyebrow"><span class="dot"></span>Aerospace Engineering · UT Austin</p>
+<h1 id="intro">Aryan<br>Chawan<span>.</span></h1>
+<p class="intro">I design mechanical systems, run the numbers, and build prototypes to see how they hold up.</p>
+<a class="button" href="#longhorn-racing">Explore my work <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="hero-figure"><img src="wheel.webp" alt="Prototype paddle shifters attached to the back of a Longhorn Racing steering wheel" width="675" height="550" fetchpriority="high" style="max-width:min(100%, 675px);margin-inline:auto">
+<figcaption><span>Longhorn Racing Combustion</span><span>2027 car · fit check</span></figcaption></figure>
+</section>
+<section id="longhorn-racing" class="shell section"><div class="section-head"><h2>Longhorn Racing</h2></div><div class="projects"><article class="card" data-tags="mechanical simulation"><figure><img src="./wheel.webp" alt="Prototype shifters fitted to the Longhorn Racing steering wheel" loading="lazy" style="max-width:min(100%, 675px);margin-inline:auto" width="675" height="550"></figure><div class="card-copy"><p class="eyebrow">Longhorn Racing Combustion · 2027 car</p><h3><a href="./paddle-shifters.html" class="project-entry">Paddle shifters</a></h3><p>I redesigned the steering-wheel shifters around driver reach, a positive magnetic click, and a hard stop that protects the switch.</p><p class="metric"><strong>104 g to 54 g</strong><span>shifter weight compared with the past design</span></p><span class="open" aria-hidden="true">View project <span aria-hidden="true">→</span></span></div></article>
+<article class="card" data-tags="mechanical simulation"><figure><img src="./hardware.webp" alt="Front and rear engine mounts and differential tabs" loading="lazy" style="max-width:min(100%, 1460px);margin-inline:auto" width="1460" height="550"></figure><div class="card-copy"><p class="eyebrow">Longhorn Racing Combustion · 2027 car</p><h3><a href="./engine-mounting.html" class="project-entry">Engine mounting and removal</a></h3><p>I widened the lower roll hoop so the engine could drop through the frame past fixed mounts. A printed mockup let me check the removal path.</p><p class="metric"><strong>41% lighter</strong><span>engine mounts compared with last year</span></p><span class="open" aria-hidden="true">View project <span aria-hidden="true">→</span></span></div></article>
+<article class="card" data-tags="mechanical simulation"><figure><img src="./rear-loads.webp" alt="Rear-box simulation load locations and boundary conditions" loading="lazy" style="max-width:min(100%, 982px);margin-inline:auto" width="982" height="550"></figure><div class="card-copy"><p class="eyebrow">Longhorn Racing Combustion · 2027 car</p><h3><a href="./rear-chassis.html" class="project-entry">Rear chassis load analysis</a></h3><p>I modeled how suspension, differential, and engine loads traveled through the rear frame to identify which parts needed reinforcement.</p><p class="metric"><strong>4 g</strong><span>spin-out load cases</span></p><span class="open" aria-hidden="true">View project <span aria-hidden="true">→</span></span></div></article>
+</div></section><section id="siemens" class="shell section"><div class="section-head"><h2>Siemens</h2></div><div class="projects"><article class="card" data-tags="mechanical simulation">
+<figure><img src="propeller.webp" alt="Two-, three-, and four-blade propeller models generated in Siemens NX" loading="lazy" width="1200" height="940" style="max-width:min(100%, 1200px);margin-inline:auto"></figure>
+<div class="card-copy"><p class="eyebrow">Siemens technical internship</p><h3><a href="./propeller.html" class="project-entry">One model, three propeller layouts</a></h3><p>Built a parametric NX model that let a two-person team change blade geometry and compare designs in FLOEFD.</p><p class="metric"><strong>+20.1%</strong><span>predicted thrust vs. baseline</span></p><span class="open" aria-hidden="true">View project <span aria-hidden="true">→</span></span></div>
+</article>
+</div></section><section id="personal-projects" class="shell section"><div class="section-head"><h2>Personal Projects</h2></div><div class="projects"><article class="card" data-tags="mechanical controls">
+<figure><img src="sim-test.webp" alt="Homemade racing wheel in use in front of a simulator screen" loading="lazy" width="1500" height="413" style="max-width:min(100%, 1500px);margin-inline:auto"></figure>
+<div class="card-copy"><p class="eyebrow">Personal build</p><h3><a href="./sim.html" class="project-entry">DIY force-feedback racing simulator</a></h3><p>Turned a hoverboard motor, a load cell, and a pile of hardware into a wheel and pedals that a racing sim recognizes as separate inputs.</p><p class="metric"><strong>Under $180</strong><span>complete build</span></p><span class="open" aria-hidden="true">View project <span aria-hidden="true">→</span></span></div>
+</article>
+</div></section><section id="high-school" class="archive" aria-labelledby="school-title"><div class="shell section">
+<div class="section-head"><div><p class="eyebrow">Cinco Ranch High School</p><h2 id="school-title">High School Projects</h2></div></div>
+<div class="projects archive-projects"><article class="card"><figure><img src="./robot.webp" alt="Onshape assembly of Team 624’s competition robot" loading="lazy" style="max-width:min(100%, 1500px);margin-inline:auto" width="1500" height="844"></figure><div class="card-copy"><p class="eyebrow">CRyptonite Team 624</p><h3><a href="./robot.html" class="project-entry">2026 REBUILT robot</a></h3><p>As integration manager and main driver, I coordinated seven subteams and owned parts of both the chassis and controls stack.</p><span class="open" aria-hidden="true">View project <span aria-hidden="true">→</span></span></div></article>
+<article class="card"><figure><img src="./drone.webp" alt="Team 1101-2’s assembled quadcopter" loading="lazy" style="max-width:min(100%, 1200px);margin-inline:auto" width="1200" height="1600"></figure><div class="card-copy"><p class="eyebrow">TSA Team 1101-2 · 2025–26</p><h3><a href="./tsa-drone.html" class="project-entry">TSA Drone Challenge</a></h3><p>Our team built an FPV quadcopter for the TSA Drone Challenge. We assembled the frame, soldered and integrated the electronics, and configured the flight controller in Betaflight.</p><span class="open" aria-hidden="true">View project <span aria-hidden="true">→</span></span></div></article></div>
+</div></section>
+</main>
+<footer id="contact" class="shell footer"><div><p class="eyebrow">Contact</p><h2>Let’s talk engineering.</h2></div><div class="footer-links"><a href="mailto:aryanachawan@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/aryan-chawan-5698aa302/">LinkedIn ↗</a></div></footer>
+
+</body>
+</html>

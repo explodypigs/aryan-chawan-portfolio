@@ -1,0 +1,37 @@
+.mobile-project-menu{display:none}
+.card{position:relative}
+.project-entry::after{content:"";position:absolute;inset:0}
+.card:focus-within{outline:2px solid var(--rust);outline-offset:3px}
+.card:hover .project-entry{text-decoration:underline;text-underline-offset:.15em}
+.case-contents,.page-turn{border-block:1px solid var(--line)}
+.case-contents{display:flex;flex-wrap:wrap;gap:.45rem 1.5rem;margin-block:1rem 2rem;padding-block:.8rem}
+.case-contents a,.page-turn small{font: .82rem/1.5 ui-monospace,monospace}
+.case-contents a:hover,.page-turn a:hover span{text-decoration:underline;text-underline-offset:.25em}
+.page-turn{display:grid;grid-template-columns:1fr 1fr;margin-top:3rem;padding-block:1.4rem;gap:1rem}
+.page-turn a{display:grid;gap:.4rem;align-content:start}
+.page-turn a:last-child{text-align:right}
+.page-turn small{color:var(--muted)}
+.page-turn span{font:clamp(1.1rem,2vw,1.8rem)/1.12 Georgia,serif}
+@media(max-width:760px){
+ .top .top-inner{height:56px;flex-wrap:nowrap}
+ .top-inner>nav{display:none}
+ .mobile-project-menu{display:block;position:relative}
+ .mobile-project-menu summary{padding:.7rem;cursor:pointer;font-size:.9rem}
+ .mobile-project-menu nav{position:absolute;right:0;top:100%;width:13rem;display:flex;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border:1px solid var(--line);padding:.35rem;box-shadow:0 8px 16px #0002}
+ .mobile-project-menu nav a{padding:.7rem;font-size:.9rem}
+ .case-contents{gap:.25rem 1rem}
+ .case-contents a{padding-block:.25rem}
+}
+#longhorn-racing .projects{grid-auto-rows:1fr}
+#longhorn-racing .card{display:flex;flex-direction:column}
+#longhorn-racing .card-copy{display:flex;flex:1;flex-direction:column}
+#longhorn-racing .metric{margin-top:auto;padding-top:1rem}
+#longhorn-racing .card figure{aspect-ratio:16/10;display:grid;place-items:center}
+#longhorn-racing .card img{height:100%;width:100%;min-height:0;aspect-ratio:auto}
+.category-menu{position:relative}
+.category-menu>summary{cursor:pointer;padding:.6rem 0}
+.project-options{position:absolute;top:100%;left:0;width:max-content;max-width:17rem;background:var(--paper);border:1px solid var(--line);padding:.35rem;box-shadow:0 5px 18px #0002}
+.category-menu:last-of-type .project-options{left:auto;right:0}
+.project-options a{display:block;padding:.65rem .8rem}
+.project-options a:is(:hover,:focus-visible,[aria-current=page]){background:var(--note)}
+@media(max-width:760px){.mobile-project-menu nav{max-height:75vh;overflow-y:auto;width:min(19rem,90vw)}.category-menu>summary{padding:.7rem}.project-options{position:static;width:auto;max-width:none;box-shadow:none;border:0;border-left:2px solid var(--line);margin-left:.7rem}}
