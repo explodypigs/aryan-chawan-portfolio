@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3efe7">
+<meta name="description" content="I’m designing a two-motor aircraft that takes off vertically and tilts its rotors forward for cruise. I used a first-principles vehicle model to compare seven layouts against my flight requirements.">
+<title>Two-motor tiltrotor eVTOL — Aryan Chawan</title>
+<link rel="icon" type="image/webp" href="aryan-chawan-avatar.webp">
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="./flow.css"><script src="./navigation.js" defer></script>
+<style>
+.rig-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.rig-pair, .project-section .rig-single { max-width: 960px; margin-inline:auto; background:transparent; }
+.rig-pair img, .project-section .rig-single img { width:auto; height:auto; max-width:100%; max-height:680px; margin:auto; object-fit:contain; }
+.project-section .rig-single { width:fit-content; margin-top:18px; }
+@media(max-width:600px){ .rig-pair { grid-template-columns:1fr; } }
+.sim-cad img { height: clamp(280px, 65vw, 800px); object-fit: contain; background: #303030; }
+@media (max-width: 640px) {
+  .sim-cad { overflow-x: auto; }
+  .sim-cad img { width: 200%; max-width: none; height: auto; }
+}
+
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
+<a class="identity" href="./" aria-label="Aryan Chawan home"><img class="portrait-logo" src="aryan-chawan-avatar.webp" width="38" height="38" alt=""> Aryan Chawan</a>
+<nav aria-label="Main navigation"><details class="category-menu"><summary>Longhorn Racing</summary><div class="project-options"><a href="./paddle-shifters.html">Paddle shifters</a><a href="./engine-mounting.html">Engine mounting and removal</a><a href="./rear-chassis.html">Rear chassis load analysis</a><a href="./lower-steering-column.html">Lower steering column</a><a href="./front-box-hardpoints.html">Front-box hardpoint stiffeners</a></div></details><details class="category-menu"><summary>Personal Projects</summary><div class="project-options"><a href="./tiltrotor.html" aria-current="page">Two-motor tiltrotor eVTOL</a><a href="./sim.html">DIY force-feedback racing simulator</a></div></details><details class="category-menu"><summary>Siemens</summary><div class="project-options"><a href="./propeller.html">Parametric Propeller Project</a></div></details><details class="category-menu"><summary>High School Projects</summary><div class="project-options"><a href="./robot.html">2026 REBUILT robot</a><a href="./tsa-drone.html">TSA Drone Challenge</a></div></details><a href="./#contact">Contact</a></nav>
+<details class="mobile-project-menu"><summary>Navigate</summary><nav aria-label="Mobile navigation"><details class="category-menu"><summary>Longhorn Racing</summary><div class="project-options"><a href="./paddle-shifters.html">Paddle shifters</a><a href="./engine-mounting.html">Engine mounting and removal</a><a href="./rear-chassis.html">Rear chassis load analysis</a><a href="./lower-steering-column.html">Lower steering column</a><a href="./front-box-hardpoints.html">Front-box hardpoint stiffeners</a></div></details><details class="category-menu"><summary>Personal Projects</summary><div class="project-options"><a href="./tiltrotor.html" aria-current="page">Two-motor tiltrotor eVTOL</a><a href="./sim.html">DIY force-feedback racing simulator</a></div></details><details class="category-menu"><summary>Siemens</summary><div class="project-options"><a href="./propeller.html">Parametric Propeller Project</a></div></details><details class="category-menu"><summary>High School Projects</summary><div class="project-options"><a href="./robot.html">2026 REBUILT robot</a><a href="./tsa-drone.html">TSA Drone Challenge</a></div></details><a href="./#contact">Contact</a></nav>
+</details></div></header><main id="main" class="shell project-page"><a class="back" href="./#personal-projects">← Personal Projects</a><header class="project-heading"><p class="eyebrow">Project DREAM · In progress</p><h1>Two-motor tiltrotor eVTOL</h1><p class="intro">I’m designing a two-motor aircraft that takes off vertically and tilts its rotors forward for cruise. I used a first-principles vehicle model to compare seven layouts against my flight requirements.</p></header>
+<video controls playsinline preload="metadata" aria-label="Project DREAM, seven tiltrotor layouts from the compact twin to the dihedral wing" style="display:block;width:100%;height:auto;aspect-ratio:16/9" src="./DREAM_Evolution.mp4"><a href="./DREAM_Evolution.mp4">Watch the concept study</a></video>
+<section class="project-section"><h2>What changed between layouts?</h2>
+<p>I started with a short wing and two 4-inch propellers. Once I accounted for mission energy, I moved to 5-inch props and increased wing area to 450 cm². Moving the motors out to the wingtips let me drop the tall supports. I then angled the wings up about 4° to meet the pivots and added a fin for yaw stability.</p>
+<h2>Checking the energy reserve</h2>
+<p>Each change in geometry affects both drag in cruise and the mass the rotors have to lift in hover. This excerpt from my Python model estimates how much extra energy those changes cost over the mission.</p>
+<pre style="max-width:100%;overflow:auto;background:#242622;color:#faf7ed;padding:1.25rem;line-height:1.65"><code>cruise_W = 0.5 * a.rho * a.vc**3 * extra_drag_area / 0.7
+hover_W = a.hover * ((m / a.mass) ** 1.5 - 1)
+delta_wh = a.power_scale * cruise_W * a.cruise_min / 60 + hover_W * a.hover_s / 3600</code></pre>
+<p>The current model predicts <strong>9.85% battery reserve</strong>, just short of my 10% target. I’m also working on active damping for the current layout.</p></section>
+<nav class="page-turn" aria-label="Browse projects"><a href="./front-box-hardpoints.html"><small>Previous project</small><span>Front-box hardpoint stiffeners</span></a><a href="./sim.html"><small>Next project</small><span>DIY force-feedback racing simulator →</span></a></nav></main><footer id="contact" class="shell footer"><div><p class="eyebrow">Contact</p><h2>Let’s talk engineering.</h2></div><div class="footer-links"><a href="mailto:aryanachawan@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/aryan-chawan-5698aa302/">LinkedIn ↗</a></div></footer></body></html>
