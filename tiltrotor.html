@@ -4,57 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3efe7">
-<meta name="description" content="I used a first-principles vehicle model to evaluate thousands of two-motor tiltrotor configurations against hover, cruise, stability and energy requirements.">
+<meta name="description" content="Project DREAM is my two-motor tiltrotor eVTOL in conceptual design. Follow the vehicle modeling and planned flight tests.">
 <title>Two-motor tiltrotor eVTOL — Aryan Chawan</title>
 <link rel="icon" type="image/webp" href="aryan-chawan-avatar.webp">
 <link rel="stylesheet" href="style.css">
 
 <link rel="stylesheet" href="./flow.css"><script src="./navigation.js" defer></script>
 <style>
-.rig-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.rig-pair, .project-section .rig-single { max-width: 960px; margin-inline:auto; background:transparent; }
-.rig-pair img, .project-section .rig-single img { width:auto; height:auto; max-width:100%; max-height:680px; margin:auto; object-fit:contain; }
-.project-section .rig-single { width:fit-content; margin-top:18px; }
-@media(max-width:600px){ .rig-pair { grid-template-columns:1fr; } }
-.sim-cad img { height: clamp(280px, 65vw, 800px); object-fit: contain; background: #303030; }
-@media (max-width: 640px) {
-  .sim-cad { overflow-x: auto; }
-  .sim-cad img { width: 200%; max-width: none; height: auto; }
+.dream{--accent:#a64017;line-height:1.5}
+.dream .status,.dream .current{color:var(--accent);font-weight:700}
+.dream .meta{font-size:.9rem;color:var(--muted);margin-top:1rem}
+.schedule{margin:1.6rem 0 1rem;font-size:.88rem;font-variant-numeric:tabular-nums}
+.schedule header,.metrics,.road{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.schedule header>:last-child{text-align:right}
+.schedule time,.road small,.metrics strong{display:block}
+.schedule output{text-align:center;color:var(--accent)}
+.track{height:6px;background:var(--line);margin-top:.75rem}
+#elapsed{height:100%;width:0;background:var(--accent);position:relative}
+#elapsed:after{content:"";width:12px;height:12px;border-radius:50%;background:inherit;position:absolute;right:-6px;top:-3px}
+.metrics{grid-template-columns:repeat(4,1fr);margin:1.25rem 0;color:var(--muted)}
+.metrics strong{color:var(--ink);font-size:clamp(1.45rem,3vw,2.35rem);letter-spacing:-.045em}
+.dream summary{cursor:pointer;color:var(--rust);padding:.65rem 0;font-weight:600}
+.dream dl{margin:0}
+.dream dl div{display:grid;grid-template-columns:1fr 3fr;gap:1rem;border-top:1px solid var(--line);padding:.8rem 0}
+.dream dt{font-weight:bold}
+.dream dd{margin:0;max-width:70ch;color:var(--muted)}
+.road{grid-template-columns:repeat(6,1fr);gap:0;font-size:.9rem;color:var(--muted);margin-top:2rem}
+.road>*{border-top:1px solid var(--line);padding-right:.5rem}
+.road b{display:block;width:2.3rem;margin:-.8rem 0 .45rem;background:var(--paper);font-size:1rem}
+.road a{border-color:currentColor}
+.road a:hover{text-decoration:underline}
+.dream pre{overflow:auto;background:var(--ink);color:var(--paper);padding:1rem;line-height:1.65}
+.dream code span{color:#ffb893}
+.dream table{width:100%;border-collapse:collapse;font-size:.94rem}
+.dream th,.dream td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem 0;font-weight:400}
+.dream td{text-align:right;font-weight:bold}
+.dream h3{margin:1.6rem 0 .45rem}
+.dream figure{margin:1.5rem 0}
+@media(max-width:850px){.road{grid-template-columns:repeat(3,1fr);row-gap:2rem}}
+@media(max-width:580px){
+.schedule{font-size:.76rem}.schedule header{gap:2px}
+.metrics,.road{grid-template-columns:repeat(2,1fr)}
+.dream dl div{grid-template-columns:1fr;gap:.25rem}
+.dream .project-heading h1{font-size:clamp(2.25rem,11vw,3.1rem)}
 }
-
-</style>
-<style>
-.dream-spec { margin: 1.5rem 0 0; line-height: 1.55; }
-.dream-spec div { display:grid; grid-template-columns: minmax(10rem, 25%) minmax(0, 1fr); gap:1.25rem; border-top:1px solid #cbc6bc; padding:1rem 0; }
-.dream-spec dt { font-weight:600; }
-.dream-spec dd { margin:0; max-width:68ch; }
-@media(max-width:640px){ .dream-spec div { grid-template-columns:1fr; gap:.3rem; } }
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
 <a class="identity" href="./" aria-label="Aryan Chawan home"><img class="portrait-logo" src="aryan-chawan-avatar.webp" width="38" height="38" alt=""> Aryan Chawan</a>
 <nav aria-label="Main navigation"><details class="category-menu"><summary>Longhorn Racing</summary><div class="project-options"><a href="./paddle-shifters.html">Paddle shifters</a><a href="./engine-mounting.html">Engine mounting and removal</a><a href="./rear-chassis.html">Rear chassis load analysis</a><a href="./lower-steering-column.html">Lower steering column</a><a href="./front-box-hardpoints.html">Front-box hardpoint stiffeners</a></div></details><details class="category-menu"><summary>Personal Projects</summary><div class="project-options"><a href="./tiltrotor.html" aria-current="page">Two-motor tiltrotor eVTOL</a><a href="./sim.html">DIY force-feedback racing simulator</a></div></details><details class="category-menu"><summary>Siemens</summary><div class="project-options"><a href="./propeller.html">Parametric Propeller Project</a></div></details><details class="category-menu"><summary>High School Projects</summary><div class="project-options"><a href="./robot.html">2026 REBUILT robot</a><a href="./tsa-drone.html">TSA Drone Challenge</a></div></details><a href="./#contact">Contact</a></nav>
 <details class="mobile-project-menu"><summary>Navigate</summary><nav aria-label="Mobile navigation"><details class="category-menu"><summary>Longhorn Racing</summary><div class="project-options"><a href="./paddle-shifters.html">Paddle shifters</a><a href="./engine-mounting.html">Engine mounting and removal</a><a href="./rear-chassis.html">Rear chassis load analysis</a><a href="./lower-steering-column.html">Lower steering column</a><a href="./front-box-hardpoints.html">Front-box hardpoint stiffeners</a></div></details><details class="category-menu"><summary>Personal Projects</summary><div class="project-options"><a href="./tiltrotor.html" aria-current="page">Two-motor tiltrotor eVTOL</a><a href="./sim.html">DIY force-feedback racing simulator</a></div></details><details class="category-menu"><summary>Siemens</summary><div class="project-options"><a href="./propeller.html">Parametric Propeller Project</a></div></details><details class="category-menu"><summary>High School Projects</summary><div class="project-options"><a href="./robot.html">2026 REBUILT robot</a><a href="./tsa-drone.html">TSA Drone Challenge</a></div></details><a href="./#contact">Contact</a></nav>
-</details></div></header><main id="main" class="shell project-page"><a class="back" href="./#personal-projects">← Personal Projects</a><header class="project-heading"><p class="eyebrow">Project DREAM · In progress</p><h1>Two-motor tiltrotor eVTOL</h1><p class="intro">Vehicle modeling was my first step. I built a first-principles model in Python and ran parameter sweeps across thousands of aircraft configurations. Between sweeps, I adjusted inputs such as drag and power consumption to better reflect real flight conditions.</p></header>
+</details></div></header><main id="main" class="shell project-page dream"><a class="back" href="./#personal-projects">← Personal Projects</a>
+<header class="project-heading">
+<p class="eyebrow">Project DREAM · Independent engineering project</p>
+<h1>Two-motor tiltrotor eVTOL</h1>
+<p class="status">● In progress · Conceptual design</p>
+<p class="intro">I’m designing an aircraft that takes off vertically, cruises on its wings and lands vertically using just two motors. The tricky part is keeping it level as the rotors tilt forward and the wing takes over.</p>
+<p class="meta">Python · NumPy · Pandas · Aircraft sizing · Flight dynamics · Systems engineering</p>
+</header>
+<div class="schedule" aria-label="Development timeline">
+<header><div><strong>Started</strong><time datetime="2026-12-22">Dec 22, 2026</time></div>
+<output><strong id="percent">Time elapsed</strong><time id="today"></time></output>
+<div><strong>Estimated end</strong><time datetime="2027-05-15">May 15, 2027</time></div></header>
+<div class="track" aria-hidden="true"><div id="elapsed"></div></div>
+</div>
+<script>
+function updateTimeline(){
+  const now = new Date();
+  const date = Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  const start = Date.UTC(2026,11,22), end = Date.UTC(2027,4,15);
+  const pct = Math.max(0,Math.min(100,100*(date-start)/(end-start)));
+  document.querySelector('#elapsed').style.width = pct+'%';
+  document.querySelector('#percent').textContent = Math.floor(pct)+'% time elapsed';
+  const today = document.querySelector('#today');
+  today.dateTime = new Date(date).toISOString().slice(0,10);
+  today.textContent = now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+updateTimeline();
+setInterval(updateTimeline,60000);
+</script>
 <figure style="margin:0"><video poster="./dream-cover.webp" controls playsinline preload="metadata" aria-label="Project DREAM, fixed-view comparison of tiltrotor layouts" style="display:block;width:100%;height:auto;aspect-ratio:16/9" src="./DREAM_Fixed_View.mp4"><a href="./DREAM_Fixed_View.mp4">Watch the concept study</a></video>
 <figcaption>Seven key design archetypes show how the aircraft evolved as I refined which requirements to check in code and how to rank the layouts that passed.</figcaption>
 </figure>
-<section class="project-section" id="requirements">
-<h2>Design requirements</h2>
-<p>On one charge, the aircraft must take off vertically, hover continuously for at least <strong>60 seconds</strong>, cruise on the wing for at least <strong>10 minutes</strong>, then return to hover and land vertically with at least <strong>10% of usable battery energy</strong> left. Both transitions count toward energy use but fall outside the timed segments.</p>
-<dl class="dream-spec">
+<section class="project-section"><h2>Inspiration</h2>
+<p>The V-22 Osprey got me interested in tiltrotors. Tom Stanton’s VTOL series and Nicholas Rehm’s experiments made me want to try building one myself. Two motors sounded like more fun.</p></section>
+<section class="project-section" id="requirements"><h2>Design requirements</h2>
+<p>One charge has to cover takeoff, hover, both transitions, cruise and landing. These are my targets for the first full mission.</p>
+<div class="metrics"><div><strong>60 sec</strong>Minimum hover</div><div><strong>10 min</strong>Minimum wing-borne cruise</div><div><strong>10%</strong>Minimum landing reserve</div><div><strong>&lt;$1,000</strong>Total project budget</div></div>
+<details><summary>Full engineering requirements</summary><dl><div><dt>Mission</dt><dd>Hover continuously for at least 60 seconds and cruise continuously for at least 10 minutes. Exclude transitions from both times. Land with at least 10% of usable energy remaining.</dd></div>
 <div><dt>Propulsion and control</dt><dd>Use exactly two electric motors with pivots in the wings or short wingtip extensions. Maintain active pitch, yaw and roll control through hover, both transitions and cruise. Allow future autonomous flight without redesigning the airframe.</dd></div>
 <div><dt>Serviceability</dt><dd>Swap the battery in under 5 minutes and either pivot module independently in under 15 minutes. Routine service must leave every part intact.</dd></div>
 <div><dt>Cost and transport</dt><dd>Keep the total under $1,000, including prototypes and test equipment. The packed aircraft must fit in a car.</dd></div>
 <div><dt>Structural loads</dt><dd>Avoid harmful permanent deformation at limit load and failure at 1.5 times limit load. Under crash loading, the wings may flex. The main frame must stay within its deflection limit and retain alignment after unloading, with at most localized surface yielding.</dd></div>
 <div><dt>Flight data and replay</dt><dd>Log synchronized sensor data, pilot inputs, timing and controller settings from arming to disarming. Replay the flight offline and compare reconstructed states, mode changes and actuator commands with the recorded flight.</dd></div>
+</dl></details></section>
+<section class="project-section"><h2>Development roadmap</h2>
+<nav class="road" aria-label="Project phases">
+<a class="current" href="#vmod" aria-current="step"><b>01</b>Vehicle modeling<small>In progress ↓</small></a>
+<span><b>02</b>Mechanical design &amp; CAD<small>Planned</small></span>
+<span><b>03</b>Simulation &amp; analysis<small>Planned</small></span>
+<span><b>04</b>Electronics &amp; controls<small>Planned</small></span>
+<span><b>05</b>Manufacturing &amp; integration<small>Planned</small></span>
+<span><b>06</b>Ground &amp; flight testing<small>Planned</small></span>
+</nav></section>
+<section class="project-section" id="vmod"><h2>01 · Vehicle modeling</h2>
+<p>I built three first-principles models in Python to compare thousands of layouts before starting CAD. I’m looking for the lightest aircraft that meets the mission requirements and still has enough control authority.</p>
+<dl>
+<div><dt>VMOD 01 · Sizing</dt><dd>I varied wing size, propulsion, battery capacity and pivot placement to check thrust, balance, pitch authority and energy use across the mission.</dd></div>
+<div><dt>VMOD 02 · Pitch response</dt><dd>I simulated the transition to forward flight, varying motor tilt timing, controller gains and center of gravity to see how quickly pitch and altitude settled.</dd></div>
+<div><dt>VMOD 03 · Roll and yaw</dt><dd>I varied wing dihedral and fin size to compare how quickly disturbances died out against the extra mass and drag each change introduced.</dd></div>
 </dl>
-</section>
-<section class="project-section"><h2>What changed between layouts?</h2>
-<p>I initially prioritized compactness. I now look for the lowest takeoff mass that meets the flight requirements. When two layouts weigh about the same, I favor the one with more control authority and energy to spare.</p><p>I started with a short wing and two 4-inch propellers. Once I accounted for mission energy, I moved to 5-inch props and increased wing area to 450 cm². Moving the motors out to the wingtips let me drop the tall supports. I then angled the wings up about 4° to meet the pivots and added a fin for yaw stability.</p>
-<h2>Checking the energy reserve</h2>
-<p>Each change in geometry affects both drag in cruise and the mass the rotors have to lift in hover. This excerpt from my Python model estimates how much extra energy those changes cost over the mission.</p>
-<pre style="max-width:100%;overflow:auto;background:#242622;color:#faf7ed;padding:1.25rem;line-height:1.65"><code>cruise_W = 0.5 * a.rho * a.vc**3 * extra_drag_area / 0.7
-hover_W = a.hover * ((m / a.mass) ** 1.5 - 1)
-delta_wh = a.power_scale * cruise_W * a.cruise_min / 60 + hover_W * a.hover_s / 3600</code></pre>
-<p>The current model predicts <strong>9.85% battery reserve</strong>, just short of my 10% target. I’m also working on active damping for the current layout.</p></section>
+<h3>How the layout changed</h3>
+<p>I started with a short wing and 4-inch propellers. Accounting for the full mission pushed me toward a larger wing and 5-inch props. Moving the pivots to the wingtips let me drop the tall motor supports. About 4° of dihedral brings the wing up to the pivots and helps with roll stability.</p>
+<details><summary>Inside the Python model · Energy tradeoffs</summary>
+<p>Extra drag costs power in cruise. Extra mass costs power in hover. I convert both penalties to watt-hours in VMOD 03.</p>
+<pre><code>cruise_W = <span>0.5</span> * a.rho * a.vc**3 * extra_drag_area / <span>0.7</span>
+hover_W = a.hover * ((m / a.mass) ** <span>1.5</span> - 1)
+delta_wh = (
+    a.power_scale * cruise_W * a.cruise_min / <span>60</span>
+    + hover_W * a.hover_s / <span>3600</span>
+)</code></pre></details></section>
+<section class="project-section"><h2>Preliminary model predictions</h2>
+<p>The model predicts <strong class="status">9.85% battery reserve at landing</strong>, below my 10% minimum. I’m investigating whether active damping can improve stability without the extra drag of larger surfaces. Physical testing is still ahead.</p>
+<table aria-label="Preliminary aircraft configuration"><tbody>
+<tr><th scope="row">Takeoff mass</th><td>735 g</td></tr>
+<tr><th scope="row">Wingspan</th><td>≈840 mm</td></tr>
+<tr><th scope="row">Chord / wing area</th><td>66.25 mm / 556 cm²</td></tr>
+<tr><th scope="row">Aspect ratio / dihedral</th><td>12.67 / 4.02°</td></tr>
+<tr><th scope="row">Motor pivot spacing</th><td>996 mm</td></tr>
+<tr><th scope="row">Fin height × chord</th><td>60 × 25 mm</td></tr>
+<tr><th scope="row">Propeller diameter</th><td>5 in</td></tr>
+<tr><th scope="row">Battery</th><td>4S 1800 mAh</td></tr>
+<tr><th scope="row">Static thrust-to-weight ratio</th><td>≈2.67</td></tr>
+</tbody></table>
+<h3>What’s next</h3>
+<p>I’ll compare airfoils in a parametric CFD study and measure motor and propeller performance on a test rig. Those results will guide the first load calculations, pivot design and component layout in CAD.</p></section>
 <nav class="page-turn" aria-label="Browse projects"><a href="./front-box-hardpoints.html"><small>Previous project</small><span>Front-box hardpoint stiffeners</span></a><a href="./sim.html"><small>Next project</small><span>DIY force-feedback racing simulator →</span></a></nav></main><footer id="contact" class="shell footer"><div><p class="eyebrow">Contact</p><h2>Let’s talk engineering.</h2></div><div class="footer-links"><a href="mailto:aryanachawan@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/aryan-chawan-5698aa302/">LinkedIn ↗</a></div></footer></body></html>
