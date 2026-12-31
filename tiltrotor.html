@@ -71,6 +71,9 @@
  #vmod .model>summary span{grid-column:1}
  #vmod .model>summary::after{grid-column:2;grid-row:1}
 }
+.dream #cad thead th:nth-child(n+2){text-align:right}
+.dream #cad td{padding-left:.5rem}
+.dream #spar h2{overflow-wrap:anywhere}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
 <a class="identity" href="./" aria-label="Aryan Chawan home"><img class="portrait-logo" src="aryan-chawan-avatar.webp" width="38" height="38" alt=""> Aryan Chawan</a>
@@ -81,8 +84,8 @@
 <p class="eyebrow">Project DREAM · Independent engineering project</p>
 <h1>Two-motor tiltrotor eVTOL</h1>
 <p class="status">● In progress · Simulation &amp; preliminary CAD</p>
-<p class="intro">I’m designing an aircraft that takes off vertically, cruises on its wings and lands vertically using just two motors. I’ve modeled both transitions separately and started the SolidWorks wireframe. Coupled flight simulation and physical testing are still ahead.</p>
-<p class="meta">Dec 30, 2026 · <a class="jump" href="#vmod04">Return simulation ↓</a> · <a class="jump" href="#cad">CAD update ↓</a></p>
+<p class="intro">I’m designing a two-motor aircraft that takes off vertically, cruises on its wings and lands vertically. The swept-wing design passed all four preliminary models. I’m now working out how the wing will carry the motor loads.</p>
+<p class="meta">Dec 31, 2026 · <a class="jump" href="#spar">Wing sweep ↓</a> · <a class="jump" href="#cad">CAD update ↓</a></p>
 <p class="meta">SolidWorks · Python · NumPy · Pandas · Aircraft sizing · Flight dynamics · Systems engineering</p>
 </header>
 <div class="schedule" aria-label="Development timeline">
@@ -107,17 +110,17 @@ updateTimeline();
 setInterval(updateTimeline,60000);
 </script>
 <section id="evolution"><h2 class="eyebrow">Design evolution</h2>
-<figure style="margin:0"><video poster="./dream-cover.webp" controls playsinline preload="metadata" aria-label="Project DREAM, fixed-view comparison of tiltrotor layouts" style="display:block;width:100%;height:auto;aspect-ratio:16/9" src="./DREAM_Fixed_View.mp4"><a href="./DREAM_Fixed_View.mp4">Watch the concept study</a></video>
-<figcaption>Seven layouts at the same scale, followed by a full rotation of the latest concept.</figcaption>
+<figure style="margin:0"><video poster="./dream-eight.webp" controls playsinline preload="metadata" aria-label="Project DREAM, fixed-view comparison of tiltrotor layouts" style="display:block;width:100%;height:auto;aspect-ratio:16/9" src="./DREAM_8_Designs.mp4"><a href="./DREAM_8_Designs.mp4">Watch the concept study</a></video>
+<figcaption>Eight designs in 80 seconds. The last one shows how the spar meets the motor pivot.</figcaption>
 </figure>
-<p class="meta">I started with a short wing and 4-inch props. The mission energy budget pushed me toward a larger wing and 5-inch props. Moving the pivots to the wingtips eliminated the tall supports. A 4° dihedral brings the wing up to the pivots and helps with roll stability.</p></section>
+<p class="meta">I started with a short wing and 4-inch props. The mission energy budget pushed me toward a larger wing and 5-inch props. Moving the pivots to the wingtips eliminated the tall supports. In the eighth design, I swept the wings back to bring the spars in line with those pivots.</p></section>
 <section class="project-section"><h2>Inspiration</h2>
 <p>The V-22 Osprey got me interested in tiltrotors. Tom Stanton’s VTOL series and Nicholas Rehm’s experiments made me want to try building one myself. Two motors sounded like more fun.</p></section>
 <section class="project-section" id="requirements"><h2>Design requirements</h2>
 <p>One charge has to cover takeoff, hover, both transitions, cruise and landing. These are my targets for the first full mission.</p>
-<div class="metrics"><div><strong>60 sec</strong>Minimum hover</div><div><strong>10 min</strong>Minimum wing-borne cruise</div><div><strong>10%</strong>Minimum landing reserve</div><div><strong>&lt;$1,000</strong>Total project budget</div></div>
-<details><summary>Full engineering requirements</summary><dl><div><dt>Mission</dt><dd>Hover continuously for at least 60 seconds and cruise continuously for at least 10 minutes. Exclude transitions from both times. Return from cruise to hover within 30 seconds. Land with at least 10% of usable energy remaining.</dd></div>
-<div><dt>Propulsion and control</dt><dd>Use exactly two electric motors with pivots in the wings or short wingtip extensions. Maintain active pitch, yaw and roll control through hover, both transitions and cruise. Allow future autonomous flight without redesigning the airframe.</dd></div>
+<div class="metrics"><div><strong>60 sec</strong>Minimum hover</div><div><strong>10 min</strong>Minimum wing-borne cruise</div><div><strong>10%</strong>Landing reserve target</div><div><strong>&lt;$1,000</strong>Total project budget</div></div>
+<details><summary>Full engineering requirements</summary><dl><div><dt>Mission</dt><dd>Hover continuously for at least 60 seconds and cruise continuously for at least 10 minutes. Exclude transitions from both times. Complete each transition within 30 seconds. Aim to land with 10% of usable energy left.</dd></div>
+<div><dt>Propulsion and control</dt><dd>Use exactly two electric motors with pivots in the wings or short wingtip extensions, 10–40 mm above the wing datum. Maintain active pitch, yaw and roll control through hover, both transitions and cruise. Allow future autonomous flight without redesigning the airframe.</dd></div>
 <div><dt>Serviceability</dt><dd>Swap the battery in under 5 minutes and either pivot module independently in under 15 minutes. Routine service must leave every part intact.</dd></div>
 <div><dt>Cost and transport</dt><dd>Keep the total under $1,000, including prototypes and test equipment. The packed aircraft must fit in a car.</dd></div>
 <div><dt>Structural loads</dt><dd>Avoid harmful permanent deformation at limit load and failure at 1.5 times limit load. Under crash loading, the wings may flex. The main frame must stay within its deflection limit and retain alignment after unloading, with at most localized surface yielding.</dd></div>
@@ -134,34 +137,30 @@ setInterval(updateTimeline,60000);
 </nav></section>
 <section class="project-section" id="vmod"><h2>01 · Vehicle modeling</h2>
 <p>I used Python to compare layouts and model both transitions separately. Coupled flight simulation and physical testing are still ahead.</p>
+<details class="model" id="vmod00">
+<summary><strong>VMOD 00 · Requirements</strong><span>What does a design have to do to qualify?</span></summary>
+<p>The aircraft has to fly the full mission on one charge and stay controllable throughout. I made the <strong>10% landing reserve a target</strong> so I can still compare designs that finish the mission just below it.</p><p>I rank feasible layouts by estimated takeoff mass. When estimates are close, I favor more control authority and battery reserve. I check dimensions for packaging and clearance so a longer, more efficient wing can compete.</p>
+
+</details>
 <details class="model" id="vmod01">
-<summary><strong>VMOD 01 · Sizing</strong><span>Which layouts could meet the mission requirements?</span></summary>
-<p>I checked whether forces and pitching moments balanced at each speed from hover to cruise. Of 1.89 million layouts, 84 made the final comparison. I included motor mounts and reinforcement in the component estimates, bringing the selected layout to about 734 g.</p>
-<p>In hover, the tail had too little airflow to correct a pitching moment. I aligned vertical thrust with the center of gravity and kept the pivots 35 mm above it so tilting the motors could still control pitch.</p>
-<figure><a href="./dream-sizing.png" target="_blank" rel="noopener"><img src="./dream-sizing.png" alt="Top and side views of the wing, motor pivots and center of gravity" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Top and side views of the wing, motor pivots and center of gravity · <a class="jump" href="./dream-sizing.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
+<summary><strong>VMOD 01 · Sizing</strong><span>Can the swept wing meet the cruise requirement?</span></summary>
+<p>I worked backward from the motor pivots to locate the wing roots, then rebalanced the aircraft by moving the battery. The static margin fell from 14.46% to <strong>5.80%</strong>, so center-of-gravity placement matters more.</p><p>At an estimated 728 g, the model predicts 10.045 minutes of cruise at 18.06 m/s. The 25% spar position added just <strong>0.017 g</strong> over the lightest candidate in the model. That difference is smaller than the uncertainty in the hardware estimates, so I chose the alignment.</p>
+<details><summary>Earlier straight-wing layout · Dec 30</summary><figure><a href="./dream-sizing.png" target="_blank" rel="noopener"><img src="./dream-sizing.png" alt="Top and side views of the wing, motor pivots and center of gravity" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Top and side views of the wing, motor pivots and center of gravity · <a class="jump" href="./dream-sizing.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure></details>
 </details>
 <details class="model" id="vmod02">
-<summary><strong>VMOD 02 · Pitch response</strong><span>How does the aircraft settle into forward flight?</span></summary>
-<p>I used each layout’s estimated mass to calculate acceleration, then stepped the model forward with motor lag and tilt rate limits. Without feedback, pitch exceeded 15° in half a second. Holding the aircraft level made it hard to accelerate.</p>
-<p>I commanded a 7° nose-down pitch and eased it out as speed increased. The controller estimated pitch disturbances from the simulated motion. All 189 simulated runs reached cruise in <strong>12.78–15.29 seconds</strong> across three layouts and a ±5 mm shift in the center of gravity.</p>
-<figure><a href="./dream-transition.png" target="_blank" rel="noopener"><img src="./dream-transition.png" alt="Simulated speed, pitch and altitude during three hover-to-cruise transitions" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Simulated speed, pitch and altitude during three hover-to-cruise transitions · <a class="jump" href="./dream-transition.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
+<summary><strong>VMOD 02 · Hover to cruise</strong><span>Could I keep the same pitch controller?</span></summary>
+<p>I kept the gains and reran the departure with the wider motor spacing, revised inertia and a ±5 mm shift in the center of gravity. The controller pitches the nose down 7° to accelerate, then eases back as the wing starts carrying the load.</p><p>The slowest simulated departure took <strong>17.11 seconds</strong>, up from 15.29 seconds. It still met the 30-second limit without retuning. Worst-case energy use rose from 0.759 to 0.830 Wh.</p>
+<details><summary>Earlier departure simulations · Dec 30</summary><figure><a href="./dream-transition.png" target="_blank" rel="noopener"><img src="./dream-transition.png" alt="Simulated speed, pitch and altitude during three hover-to-cruise transitions" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Simulated speed, pitch and altitude during three hover-to-cruise transitions · <a class="jump" href="./dream-transition.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure></details>
 </details>
 <details class="model" id="vmod03">
-<summary><strong>VMOD 03 · Roll and yaw</strong><span>How much stability can I gain by changing the wing and tail?</span></summary>
-<p>I varied wing dihedral and fin size across 5,915 layouts. Only 5.1% were stable on their own. When I modeled the motors countering yaw with unequal forward thrust, that rose to <strong>86.9%</strong>.</p>
-<p>I chose 4° of dihedral and a 60 × 25 mm fin, then moved each motor 6 mm outward for propeller clearance. I updated the mass estimate to about 735 g and recalculated how the new layout resisted rotation.</p>
-<figure><a href="./dream-stability.png" target="_blank" rel="noopener"><img src="./dream-stability.png" alt="Fin area and wingtip clearance across wing angles with and without active yaw damping" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Fin area and wingtip clearance across wing angles with and without active yaw damping · <a class="jump" href="./dream-stability.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
+<summary><strong>VMOD 03 · Roll and yaw</strong><span>How does the wider wing respond to sideslip?</span></summary>
+<p>Moving the motors farther apart increased roll and yaw inertia. I reduced dihedral to 3.5°, enlarged the fin by 30% and kept active yaw damping, which uses differential thrust to counter yaw.</p><p>The model passed <strong>all 10 stability cases</strong>. Peak bank reached 10.41°. The yaw damper is still idealized, so I need to check it with roll, pitch and yaw simulated together.</p>
+<details><summary>Earlier stability study · Dec 30</summary><figure><a href="./dream-stability.png" target="_blank" rel="noopener"><img src="./dream-stability.png" alt="Fin area and wingtip clearance across wing angles with and without active yaw damping" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Fin area and wingtip clearance across wing angles with and without active yaw damping · <a class="jump" href="./dream-stability.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure></details>
 </details>
 <details class="model" id="vmod04">
-<summary><strong>VMOD 04 · Cruise to hover</strong><span>Can the aircraft return to hover within 30 seconds?</span></summary>
-<p class="eyebrow">Simulation complete · Dec 30, 2026</p>
-
-<p>Starting at 17.66 m/s, the aircraft returned to hover in <strong>17.33 seconds</strong> in simulation, well inside my 30-second limit. It took 133.34 m to stop and lost 85.6 mm of altitude.</p>
-<h3>Fixing the tail controller</h3>
-<p>I limited the lift coefficient I commanded, but the tail still reached an effective coefficient of 0.63 against a 0.55 limit. At a vertical center-of-gravity offset of −5 mm, it reached 0.98. I revised the controller to limit the effective coefficient directly, targeting ±0.52.</p>
-<h3>Transition plots and sensitivity checks</h3>
-<p>I used an 8° flare over 3.5 seconds and tilted the motors past vertical to brake. The model includes motor lag, actuator rate limits and closed-loop pitch and altitude control.</p>
-<svg class="trace" role="img" aria-label="Simulated speed falls from 17.66 m/s to zero. Motor tilt rises past vertical before settling at 90 degrees." viewBox="0 0 580 334">
+<summary><strong>VMOD 04 · Cruise to hover</strong><span>Can the aircraft brake and still steer?</span></summary>
+<p>Some layouts hit the motor tilt stop while braking, leaving too little travel to steer. I screened those out. From 18.06 m/s, the slowest simulated return took <strong>18.55 seconds</strong>. The model retained roll and yaw authority at every sampled point.</p><p>The conservative energy budget predicts <strong>10.22% remaining at landing</strong>. Using the simulated return energy of 0.783 Wh raises that estimate to 15.20%. Both estimates keep the conservative outbound allowance.</p>
+<details><summary>Earlier straight-wing return · Dec 30</summary><p>On the earlier straight wing, I corrected the controller to limit effective tail lift directly to ±0.52. The nominal return took 17.33 seconds and 133.34 m. These plots show that run.</p><svg class="trace" role="img" aria-label="Simulated speed falls from 17.66 m/s to zero. Motor tilt rises past vertical before settling at 90 degrees." viewBox="0 0 580 334">
 <text x="6" y="24" font-weight="bold">Forward speed (m/s)</text>
 <text x="44" y="42" text-anchor="end">20</text><path d="M56 37H546" stroke="#c9c9c1"/><text x="44" y="89.5" text-anchor="end">10</text><path d="M56 84.5H546" stroke="#c9c9c1"/><text x="44" y="137" text-anchor="end">0</text><path d="M56 132H546" stroke="#c9c9c1"/>
 <path d="M442 37v95" stroke="#525550" stroke-dasharray="4 3"/>
@@ -172,11 +171,7 @@ setInterval(updateTimeline,60000);
 <polyline fill="none" stroke="#a64017" stroke-width="3" points="56.0,267.5 78.3,255.0 100.5,220.0 122.8,191.1 145.1,192.2 167.4,195.2 189.6,197.5 211.9,199.1 234.2,201.6 256.5,206.1 278.7,206.8 301.0,206.4 323.3,205.9 345.5,205.6 367.8,205.7 390.1,205.7 412.4,205.7 434.6,205.8 456.9,205.8 479.2,205.8 501.5,205.8 523.7,205.8 546.0,205.8"/>
 <text x="442" y="24" text-anchor="middle">Hover confirmed</text>
 <text x="56.0" y="301" text-anchor="middle">0</text><text x="167.4" y="301" text-anchor="middle">5</text><text x="278.7" y="301" text-anchor="middle">10</text><text x="390.1" y="301" text-anchor="middle">15</text><text x="501.5" y="301" text-anchor="middle">20</text>
-<text x="300" y="329" text-anchor="middle">Time (s)</text></svg>
-<p>The plots show one-second samples. Peak pitch reached 8.01° and motor tilt reached 109.18° of the available 120°. The return used 0.755 Wh before the extra five seconds of hover.</p>
-<p>All 41 vertical center-of-gravity positions within ±5 mm passed at the finer time step. Hover took 16.39–18.26 seconds, and stopping distance ranged from 120.5 to 145.9 m. I’m using 146 m as a preliminary still-air estimate.</p>
-
-<p>I increased the assumed mass from about 735 g to see what would limit the design first. The aircraft could still return to hover in simulation even after the full mission dipped below the 10% battery reserve.</p>
+<text x="300" y="329" text-anchor="middle">Time (s)</text></svg></details>
 </details>
 </section>
 <script>
@@ -190,24 +185,34 @@ document.querySelectorAll('a[href^="#vmod0"]').forEach(link => {
 });
 revealModel();
 </script>
+<section class="project-section" id="spar">
+<h2>Wing sweep &amp; continuous spar optimization</h2>
+<p>On the straight wing, each motor pivot sat about 39 mm behind the proposed spar. Sweeping the wing back <strong>4.04°</strong> lets a straight spar run from the fuselage to each pivot, a quarter of the way back from the leading edge.</p>
+<figure><a href="./dream-spar.png" target="_blank" rel="noopener"><img src="./dream-spar.png" alt="Three wing plans comparing spar positions at 35%, 25% and 40% of chord. In the middle plan the spar overlaps the dashed quarter-chord line." loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>I chose the middle layout. The spar follows the quarter-chord line all the way to the pivot. · <a class="jump" href="./dream-spar.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
+<p>I screened 34,407 geometries in Python and ran detailed checks on 27 candidates. Three passed, including the quarter-chord design. Moving the spar from 35% to 25% of chord changed each transition time by only 0.01 seconds.</p>
+<p>The geometry lines up. I still need to verify how much the spar bends and twists under load.</p>
+</section>
 <section class="project-section" id="cad">
 <p class="eyebrow">In progress · SolidWorks</p>
 <h2>D1 | Mechanical design &amp; CAD</h2>
-<p>I used the model coordinates to build a reference wireframe for the wing, tail, motor pivots, battery, payload and estimated center of gravity. I marked the propeller envelopes at 0°, 12°, 90° and 120°.</p>
-<figure style="margin:1rem 0 .5rem"><a href="./dream-d1-wireframe.webp" target="_blank" rel="noopener" aria-label="Open the full-size SolidWorks wireframe in a new tab"><img src="./dream-d1-wireframe.webp" alt="SolidWorks wireframe of the D1 wing, tail, fuselage and overlapping propeller envelopes at both wingtips" width="2048" height="1005" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Preliminary geometry · <a class="jump" href="./dream-d1-wireframe.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
-<details><summary>Reference dimensions</summary>
-<table aria-label="D1 reference dimensions"><tbody>
-<tr><th scope="row">Wingspan</th><td>837.6 mm</td></tr>
-<tr><th scope="row">Wing chord</th><td>66.25 mm</td></tr>
-<tr><th scope="row">Dihedral</th><td>4°</td></tr>
-<tr><th scope="row">Motor pivot spacing</th><td>996 mm</td></tr>
-<tr><th scope="row">Pivot height</th><td>35 mm</td></tr>
-<tr><th scope="row">Horizontal stabilizer span</th><td>365 mm</td></tr>
-<tr><th scope="row">Propeller diameter</th><td>127 mm</td></tr>
-<tr><th scope="row">Fuselage envelope</th><td>120 × 60 × 55 mm</td></tr>
-<tr><th scope="row">Battery</th><td>4S 1800 mAh</td></tr>
-</tbody></table></details>
+<p>I laid out the swept wings, spar extensions and pivot axes in SolidWorks. The circles show where the propellers sit at 0°, 12°, 90° and 120° of tilt.</p>
+<figure><a href="./dream-swept.webp" target="_blank" rel="noopener"><img src="./dream-swept.webp" alt="SolidWorks wireframe of the swept wings, continuous spars, motor pivots and propeller envelopes" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Design 8 · Preliminary geometry · <a class="jump" href="./dream-swept.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
+<details><summary>Compare the straight and swept wings</summary>
+<table aria-label="Preliminary geometry comparison"><thead><tr><th>Dimension</th><th>Design 7</th><th>Design 8</th></tr></thead><tbody>
+<tr><th scope="row">Sweep</th><td>0°</td><td>4.04°</td></tr>
+<tr><th scope="row">Dihedral</th><td>4.02°</td><td>3.50°</td></tr>
+<tr><th scope="row">Span</th><td>837.6 mm</td><td>957.3 mm</td></tr>
+<tr><th scope="row">Chord</th><td>66.25 mm</td><td>58 mm</td></tr>
+<tr><th scope="row">Wing area</th><td>556.25 cm²</td><td>556.25 cm²</td></tr>
+<tr><th scope="row">Pivot spacing</th><td>996 mm</td><td>1,118 mm</td></tr>
+<tr><th scope="row">Pivot height</th><td>35 mm</td><td>34.19 mm</td></tr>
+<tr><th scope="row">Fin area</th><td>15 cm²</td><td>19.5 cm²</td></tr>
+<tr><th scope="row">Horizontal tail area / wing area</th><td>32.81%</td><td>20%</td></tr>
+<tr><th scope="row">Blade clearance (modeled)</th><td>15.46 mm</td><td>16.66 mm</td></tr>
+</tbody></table>
+<figure><a href="./dream-d1-wireframe.webp" target="_blank" rel="noopener"><img src="./dream-d1-wireframe.webp" alt="Earlier straight-wing SolidWorks layout" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Design 7 · Earlier wireframe · <a class="jump" href="./dream-d1-wireframe.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
+</details>
 <h3>What’s next</h3>
-<p>I’ll design the pivot mechanism, budget for bearings, wiring and fasteners, then check propeller clearance through the full rotation. I still need to size the actuators, update the outbound model, simulate roll, pitch and yaw together and measure thrust on a test rig.</p>
+<p>I’ll select an airfoil, size the spar to fit inside it and design the root and pivot attachments. Structural analysis and bench tests will show whether the blades still clear the wing under load. Fabrication, hardware integration and flight tests are still ahead.</p>
 </section>
 <nav class="page-turn" aria-label="Browse projects"><a href="./front-box-hardpoints.html"><small>Previous project</small><span>Front-box hardpoint stiffeners</span></a><a href="./sim.html"><small>Next project</small><span>DIY force-feedback racing simulator →</span></a></nav></main><footer id="contact" class="shell footer"><div><p class="eyebrow">Contact</p><h2>Let’s talk engineering.</h2></div><div class="footer-links"><a href="mailto:aryanachawan@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/aryan-chawan-5698aa302/">LinkedIn ↗</a></div></footer></body></html>
