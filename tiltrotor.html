@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3efe7">
-<meta name="description" content="Project DREAM is my two-motor tiltrotor eVTOL in conceptual design. Follow the vehicle modeling and planned flight tests.">
+<meta name="description" content="Project DREAM is my two-motor tiltrotor eVTOL in preliminary mechanical design. Follow the vehicle modeling and planned flight tests.">
 <title>Two-motor tiltrotor eVTOL — Aryan Chawan</title>
 <link rel="icon" type="image/webp" href="aryan-chawan-avatar.webp">
 <link rel="stylesheet" href="style.css">
@@ -48,6 +48,14 @@
 .dream dl div{grid-template-columns:1fr;gap:.25rem}
 .dream .project-heading h1{font-size:clamp(2.25rem,11vw,3.1rem)}
 }
+
+.dream .plot,.dream .trace{max-width:680px;margin:1.2rem 0;background:transparent}
+.dream svg{width:100%;height:auto;display:block;font:18px Arial,sans-serif;fill:var(--ink)}
+.dream .plot figcaption{padding:.65rem 0;line-height:1.45}
+.dream thead th:not(:first-child){text-align:right}
+.dream thead th{font-weight:bold}
+.dream details p{max-width:72ch;margin:.5rem 0 1rem;color:var(--muted)}
+.dream .jump{color:var(--rust);text-decoration:underline;text-underline-offset:.2em}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
 <a class="identity" href="./" aria-label="Aryan Chawan home"><img class="portrait-logo" src="aryan-chawan-avatar.webp" width="38" height="38" alt=""> Aryan Chawan</a>
@@ -57,9 +65,10 @@
 <header class="project-heading">
 <p class="eyebrow">Project DREAM · Independent engineering project</p>
 <h1>Two-motor tiltrotor eVTOL</h1>
-<p class="status">● In progress · Conceptual design</p>
-<p class="intro">I’m designing an aircraft that takes off vertically, cruises on its wings and lands vertically using just two motors. The tricky part is keeping it level as the rotors tilt forward and the wing takes over.</p>
-<p class="meta">Python · NumPy · Pandas · Aircraft sizing · Flight dynamics · Systems engineering</p>
+<p class="status">● In progress · Simulation &amp; preliminary CAD</p>
+<p class="intro">I’m designing an aircraft that takes off vertically, cruises on its wings and lands vertically using just two motors. I’ve modeled both transitions separately and started the SolidWorks wireframe. Coupled flight simulation and physical testing are still ahead.</p>
+<p class="meta">Dec 30, 2026 · <a class="jump" href="#vmod04">Return simulation ↓</a> · <a class="jump" href="#cad">CAD update ↓</a></p>
+<p class="meta">SolidWorks · Python · NumPy · Pandas · Aircraft sizing · Flight dynamics · Systems engineering</p>
 </header>
 <div class="schedule" aria-label="Development timeline">
 <header><div><strong>Started</strong><time datetime="2026-12-22">Dec 22, 2026</time></div>
@@ -82,15 +91,17 @@ function updateTimeline(){
 updateTimeline();
 setInterval(updateTimeline,60000);
 </script>
+<section id="evolution"><h2 class="eyebrow">Design evolution</h2>
 <figure style="margin:0"><video poster="./dream-cover.webp" controls playsinline preload="metadata" aria-label="Project DREAM, fixed-view comparison of tiltrotor layouts" style="display:block;width:100%;height:auto;aspect-ratio:16/9" src="./DREAM_Fixed_View.mp4"><a href="./DREAM_Fixed_View.mp4">Watch the concept study</a></video>
-<figcaption>Seven key design archetypes show how the aircraft evolved as I refined which requirements to check in code and how to rank the layouts that passed.</figcaption>
+<figcaption>Seven layouts at the same scale, followed by a full rotation of the latest concept.</figcaption>
 </figure>
+<p class="meta">I started with a short wing and 4-inch props. The mission energy budget pushed me toward a larger wing and 5-inch props. Moving the pivots to the wingtips eliminated the tall supports. A 4° dihedral brings the wing up to the pivots and helps with roll stability.</p></section>
 <section class="project-section"><h2>Inspiration</h2>
 <p>The V-22 Osprey got me interested in tiltrotors. Tom Stanton’s VTOL series and Nicholas Rehm’s experiments made me want to try building one myself. Two motors sounded like more fun.</p></section>
 <section class="project-section" id="requirements"><h2>Design requirements</h2>
 <p>One charge has to cover takeoff, hover, both transitions, cruise and landing. These are my targets for the first full mission.</p>
 <div class="metrics"><div><strong>60 sec</strong>Minimum hover</div><div><strong>10 min</strong>Minimum wing-borne cruise</div><div><strong>10%</strong>Minimum landing reserve</div><div><strong>&lt;$1,000</strong>Total project budget</div></div>
-<details><summary>Full engineering requirements</summary><dl><div><dt>Mission</dt><dd>Hover continuously for at least 60 seconds and cruise continuously for at least 10 minutes. Exclude transitions from both times. Land with at least 10% of usable energy remaining.</dd></div>
+<details><summary>Full engineering requirements</summary><dl><div><dt>Mission</dt><dd>Hover continuously for at least 60 seconds and cruise continuously for at least 10 minutes. Exclude transitions from both times. Return from cruise to hover within 30 seconds. Land with at least 10% of usable energy remaining.</dd></div>
 <div><dt>Propulsion and control</dt><dd>Use exactly two electric motors with pivots in the wings or short wingtip extensions. Maintain active pitch, yaw and roll control through hover, both transitions and cruise. Allow future autonomous flight without redesigning the airframe.</dd></div>
 <div><dt>Serviceability</dt><dd>Swap the battery in under 5 minutes and either pivot module independently in under 15 minutes. Routine service must leave every part intact.</dd></div>
 <div><dt>Cost and transport</dt><dd>Keep the total under $1,000, including prototypes and test equipment. The packed aircraft must fit in a car.</dd></div>
@@ -99,22 +110,21 @@ setInterval(updateTimeline,60000);
 </dl></details></section>
 <section class="project-section"><h2>Development roadmap</h2>
 <nav class="road" aria-label="Project phases">
-<a class="current" href="#vmod" aria-current="step"><b>01</b>Vehicle modeling<small>In progress ↓</small></a>
-<span><b>02</b>Mechanical design &amp; CAD<small>Planned</small></span>
-<span><b>03</b>Simulation &amp; analysis<small>Planned</small></span>
-<span><b>04</b>Electronics &amp; controls<small>Planned</small></span>
-<span><b>05</b>Manufacturing &amp; integration<small>Planned</small></span>
-<span><b>06</b>Ground &amp; flight testing<small>Planned</small></span>
+<a class="current" href="#vmod"><b>01</b>Vehicle modeling<small>In progress ↓</small></a>
+<a class="current" href="#cad" aria-current="step"><b>02</b>Mechanical design &amp; CAD<small>In progress ↓</small></a>
+<a class="current" href="#vmod04"><b>03</b>Simulation &amp; analysis<small>In progress ↓</small></a>
+<span><b>04</b>Electronics &amp; controls<small>Upcoming</small></span>
+<span><b>05</b>Manufacturing &amp; integration<small>Upcoming</small></span>
+<span><b>06</b>Ground &amp; flight testing<small>Upcoming</small></span>
 </nav></section>
 <section class="project-section" id="vmod"><h2>01 · Vehicle modeling</h2>
-<p>I built three first-principles models in Python to compare thousands of layouts before starting CAD. I’m looking for the lightest aircraft that meets the mission requirements and still has enough control authority.</p>
+<p>I used Python to screen thousands of layouts, then simulated how the aircraft would transition between hover and cruise.</p>
 <dl>
 <div><dt>VMOD 01 · Sizing</dt><dd>I varied wing size, propulsion, battery capacity and pivot placement to check thrust, balance, pitch authority and energy use across the mission.</dd></div>
 <div><dt>VMOD 02 · Pitch response</dt><dd>I simulated the transition to forward flight, varying motor tilt timing, controller gains and center of gravity to see how quickly pitch and altitude settled.</dd></div>
 <div><dt>VMOD 03 · Roll and yaw</dt><dd>I varied wing dihedral and fin size to compare how quickly disturbances died out against the extra mass and drag each change introduced.</dd></div>
 </dl>
-<h3>How the layout changed</h3>
-<p>I started with a short wing and 4-inch propellers. Accounting for the full mission pushed me toward a larger wing and 5-inch props. Moving the pivots to the wingtips let me drop the tall motor supports. About 4° of dihedral brings the wing up to the pivots and helps with roll stability.</p>
+
 <details><summary>Inside the Python model · Energy tradeoffs</summary>
 <p>Extra drag costs power in cruise. Extra mass costs power in hover. I convert both penalties to watt-hours in VMOD 03.</p>
 <pre><code>cruise_W = <span>0.5</span> * a.rho * a.vc**3 * extra_drag_area / <span>0.7</span>
@@ -123,19 +133,81 @@ delta_wh = (
     a.power_scale * cruise_W * a.cruise_min / <span>60</span>
     + hover_W * a.hover_s / <span>3600</span>
 )</code></pre></details></section>
-<section class="project-section"><h2>Preliminary model predictions</h2>
-<p>The model predicts <strong class="status">9.85% battery reserve at landing</strong>, below my 10% minimum. I’m investigating whether active damping can improve stability without the extra drag of larger surfaces. Physical testing is still ahead.</p>
-<table aria-label="Preliminary aircraft configuration"><tbody>
-<tr><th scope="row">Takeoff mass</th><td>735 g</td></tr>
-<tr><th scope="row">Wingspan</th><td>≈840 mm</td></tr>
-<tr><th scope="row">Chord / wing area</th><td>66.25 mm / 556 cm²</td></tr>
-<tr><th scope="row">Aspect ratio / dihedral</th><td>12.67 / 4.02°</td></tr>
+<section class="project-section" id="vmod04">
+<p class="eyebrow">Simulation complete · Dec 30, 2026</p>
+<h2>VMOD 04 | Cruise-to-hover transition</h2>
+<p>Starting at 17.66 m/s, the 735 g aircraft returned to hover in <strong>17.33 seconds</strong> in simulation, well inside my 30-second limit. It took 133.34 m to stop and lost 85.6 mm of altitude.</p>
+<h3>Fixing the tail controller</h3>
+<p>I limited the lift coefficient I commanded, but the tail still reached an effective coefficient of 0.63 against a 0.55 limit. At a vertical center-of-gravity offset of −5 mm, it reached 0.98. I revised the controller to limit the effective coefficient directly, targeting ±0.52.</p>
+<details><summary>Transition plots and sensitivity checks</summary>
+<p>I used an 8° flare over 3.5 seconds and tilted the motors past vertical to brake. The model includes motor lag, actuator rate limits and closed-loop pitch and altitude control.</p>
+<svg class="trace" role="img" aria-label="Simulated speed falls from 17.66 m/s to zero. Motor tilt rises past vertical before settling at 90 degrees." viewBox="0 0 580 334">
+<text x="6" y="24" font-weight="bold">Forward speed (m/s)</text>
+<text x="44" y="42" text-anchor="end">20</text><path d="M56 37H546" stroke="#c9c9c1"/><text x="44" y="89.5" text-anchor="end">10</text><path d="M56 84.5H546" stroke="#c9c9c1"/><text x="44" y="137" text-anchor="end">0</text><path d="M56 132H546" stroke="#c9c9c1"/>
+<path d="M442 37v95" stroke="#525550" stroke-dasharray="4 3"/>
+<polyline fill="none" stroke="#a64017" stroke-width="3" points="56.0,48.1 78.3,48.5 100.5,51.0 122.8,56.8 145.1,65.1 167.4,73.7 189.6,81.7 211.9,89.2 234.2,96.6 256.5,102.4 278.7,107.4 301.0,112.9 323.3,118.8 345.5,125.2 367.8,129.1 390.1,130.8 412.4,131.5 434.6,131.8 456.9,131.9 479.2,132.0 501.5,132.0 523.7,132.0 546.0,132.0"/>
+<text x="6" y="169" font-weight="bold">Motor tilt (°)</text>
+<text x="44" y="187" text-anchor="end">120</text><path d="M56 182H546" stroke="#c9c9c1"/><text x="44" y="234.5" text-anchor="end">60</text><path d="M56 229.5H546" stroke="#c9c9c1"/><text x="44" y="282" text-anchor="end">0</text><path d="M56 277H546" stroke="#c9c9c1"/>
+<path d="M442 182v95" stroke="#525550" stroke-dasharray="4 3"/>
+<polyline fill="none" stroke="#a64017" stroke-width="3" points="56.0,267.5 78.3,255.0 100.5,220.0 122.8,191.1 145.1,192.2 167.4,195.2 189.6,197.5 211.9,199.1 234.2,201.6 256.5,206.1 278.7,206.8 301.0,206.4 323.3,205.9 345.5,205.6 367.8,205.7 390.1,205.7 412.4,205.7 434.6,205.8 456.9,205.8 479.2,205.8 501.5,205.8 523.7,205.8 546.0,205.8"/>
+<text x="442" y="24" text-anchor="middle">Hover confirmed</text>
+<text x="56.0" y="301" text-anchor="middle">0</text><text x="167.4" y="301" text-anchor="middle">5</text><text x="278.7" y="301" text-anchor="middle">10</text><text x="390.1" y="301" text-anchor="middle">15</text><text x="501.5" y="301" text-anchor="middle">20</text>
+<text x="300" y="329" text-anchor="middle">Time (s)</text></svg>
+<p>The plots show one-second samples. Peak pitch reached 8.01° and motor tilt reached 109.18° of the available 120°. The return used 0.755 Wh before the extra five seconds of hover.</p>
+<p>All 41 vertical center-of-gravity positions within ±5 mm passed at the finer time step. Hover took 16.39–18.26 seconds, and stopping distance ranged from 120.5 to 145.9 m. I’m using 146 m as a preliminary still-air estimate.</p>
+</details>
+<h3>How much weight can I add?</h3>
+<p>Even at 950 g, the simulated aircraft could return to hover. The full mission ran out of energy margin much sooner. At 775 g, I had just 0.105 Wh left after setting aside the 10% reserve. At 800 g, I was short by 0.464 Wh.</p>
+<figure class="plot"><svg role="img" aria-label="Mission energy margin after reserve falls from 1.003 Wh at 735 g to minus 4.461 Wh at 950 g, crossing zero between 775 and 800 g." viewBox="0 0 580 374">
+<text x="10" y="21" font-weight="bold">Energy after 10% reserve (Wh)</text>
+<rect x="147.16" y="35" width="56.98" height="275" fill="#f4dfce"/>
+<path d="M56 46H546" stroke="#c9c9c1"/><text x="43" y="52" text-anchor="end">1</text>
+<path d="M56 90H546" stroke="#20211e"/><text x="43" y="96" text-anchor="end">0</text>
+<path d="M56 134H546" stroke="#c9c9c1"/><text x="43" y="140" text-anchor="end">-1</text>
+<path d="M56 178H546" stroke="#c9c9c1"/><text x="43" y="184" text-anchor="end">-2</text>
+<path d="M56 222H546" stroke="#c9c9c1"/><text x="43" y="228" text-anchor="end">-3</text>
+<path d="M56 266H546" stroke="#c9c9c1"/><text x="43" y="272" text-anchor="end">-4</text>
+<path d="M56 310H546" stroke="#c9c9c1"/><text x="43" y="316" text-anchor="end">-5</text>
+<polyline fill="none" stroke="#a64017" stroke-width="3" points="56,45.87 90.19,60.56 147.16,85.38 204.14,110.42 261.12,137.7 318.09,167.04 375.07,196.57 432.05,226.31 489.02,256.23 546,286.28"/>
+<circle cx="56" cy="45.87" r="5" fill="#a64017" stroke="#faf9f6"><title>735 g · +1.003 Wh</title></circle><circle cx="90.19" cy="60.56" r="5" fill="#a64017" stroke="#faf9f6"><title>750 g · +0.669 Wh</title></circle><circle cx="147.16" cy="85.38" r="5" fill="#a64017" stroke="#faf9f6"><title>775 g · +0.105 Wh</title></circle><circle cx="204.14" cy="110.42" r="5" fill="#a64017" stroke="#faf9f6"><title>800 g · -0.464 Wh</title></circle><circle cx="261.12" cy="137.7" r="5" fill="#a64017" stroke="#faf9f6"><title>825 g · -1.084 Wh</title></circle><circle cx="318.09" cy="167.04" r="5" fill="#a64017" stroke="#faf9f6"><title>850 g · -1.751 Wh</title></circle><circle cx="375.07" cy="196.57" r="5" fill="#a64017" stroke="#faf9f6"><title>875 g · -2.422 Wh</title></circle><circle cx="432.05" cy="226.31" r="5" fill="#a64017" stroke="#faf9f6"><title>900 g · -3.098 Wh</title></circle><circle cx="489.02" cy="256.23" r="5" fill="#a64017" stroke="#faf9f6"><title>925 g · -3.778 Wh</title></circle><circle cx="546" cy="286.28" r="5" fill="#a64017" stroke="#faf9f6"><title>950 g · -4.461 Wh</title></circle>
+<text x="234" y="57" fill="#92340f" font-weight="bold">775–800 g crossover</text><path d="M224 52H196L166 83" fill="none" stroke="#92340f" stroke-width="1.5"/>
+<text x="56" y="336" text-anchor="middle">735</text><text x="147.16" y="336" text-anchor="middle">775</text><text x="204.14" y="336" text-anchor="middle">800</text><text x="318.09" y="336" text-anchor="middle">850</text><text x="432.05" y="336" text-anchor="middle">900</text><text x="546" y="336" text-anchor="middle">950</text>
+<text x="301" y="365" text-anchor="middle">Aircraft mass (g)</text></svg>
+<figcaption>Nominal center of gravity, excluding the optional five-second hold. The outbound leg still uses the VMOD 02 energy allowance.</figcaption></figure>
+<details><summary>Compare energy margins with and without the hold</summary>
+<table aria-label="Simulated energy margins after reserve"><thead><tr><th scope="col">Mass</th><th scope="col">No hold (Wh)</th><th scope="col">5 s hold (Wh)</th></tr></thead><tbody>
+<tr><th scope="row">735 g</th><td>+1.003</td><td>+0.693</td></tr>
+<tr><th scope="row">750 g</th><td>+0.669</td><td>+0.353</td></tr>
+<tr><th scope="row">775 g</th><td>+0.105</td><td>-0.221</td></tr>
+<tr><th scope="row">800 g</th><td>-0.464</td><td>-0.798</td></tr>
+<tr><th scope="row">825 g</th><td>-1.084</td><td>-1.431</td></tr>
+<tr><th scope="row">850 g</th><td>-1.751</td><td>-2.112</td></tr>
+<tr><th scope="row">875 g</th><td>-2.422</td><td>-2.798</td></tr>
+<tr><th scope="row">900 g</th><td>-3.098</td><td>-3.488</td></tr>
+<tr><th scope="row">925 g</th><td>-3.778</td><td>-4.182</td></tr>
+<tr><th scope="row">950 g</th><td>-4.461</td><td>-4.880</td></tr>
+</tbody></table></details>
+<p>That gives me <strong>about 40 g of extra mass</strong> in the modeled budget. Holding hover for five more seconds turns the 775 g case into a 0.221 Wh deficit.</p>
+</section>
+<section class="project-section" id="cad">
+<p class="eyebrow">In progress · SolidWorks</p>
+<h2>D1 | Mechanical design &amp; CAD</h2>
+<p>I used the model coordinates to build a reference wireframe for the wing, tail, motor pivots, battery, payload and estimated center of gravity. I marked the propeller envelopes at 0°, 12°, 90° and 120°.</p>
+<details><summary>Preliminary geometry · 735 g configuration</summary>
+<table aria-label="D1 reference dimensions"><tbody>
+<tr><th scope="row">Modeled mass</th><td>735.14 g</td></tr>
+<tr><th scope="row">Wingspan</th><td>837.6 mm</td></tr>
+<tr><th scope="row">Wing chord</th><td>66.25 mm</td></tr>
+<tr><th scope="row">Dihedral</th><td>4°</td></tr>
 <tr><th scope="row">Motor pivot spacing</th><td>996 mm</td></tr>
-<tr><th scope="row">Fin height × chord</th><td>60 × 25 mm</td></tr>
-<tr><th scope="row">Propeller diameter</th><td>5 in</td></tr>
+<tr><th scope="row">Pivot height</th><td>35 mm</td></tr>
+<tr><th scope="row">Horizontal stabilizer span</th><td>365 mm</td></tr>
+<tr><th scope="row">Propeller diameter</th><td>127 mm</td></tr>
+<tr><th scope="row">Fuselage envelope</th><td>120 × 60 × 55 mm</td></tr>
 <tr><th scope="row">Battery</th><td>4S 1800 mAh</td></tr>
-<tr><th scope="row">Static thrust-to-weight ratio</th><td>≈2.67</td></tr>
-</tbody></table>
+<tr><th scope="row">Estimated static thrust-to-weight ratio</th><td>2.67</td></tr>
+</tbody></table></details>
 <h3>What’s next</h3>
-<p>I’ll compare airfoils in a parametric CFD study and measure motor and propeller performance on a test rig. Those results will guide the first load calculations, pivot design and component layout in CAD.</p></section>
+<p>I’ll design the pivot mechanism, budget for bearings, wiring and fasteners, then check propeller clearance through the full rotation. I still need to size the actuators, update the outbound model, simulate roll, pitch and yaw together and measure thrust on a test rig.</p>
+</section>
 <nav class="page-turn" aria-label="Browse projects"><a href="./front-box-hardpoints.html"><small>Previous project</small><span>Front-box hardpoint stiffeners</span></a><a href="./sim.html"><small>Next project</small><span>DIY force-feedback racing simulator →</span></a></nav></main><footer id="contact" class="shell footer"><div><p class="eyebrow">Contact</p><h2>Let’s talk engineering.</h2></div><div class="footer-links"><a href="mailto:aryanachawan@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/aryan-chawan-5698aa302/">LinkedIn ↗</a></div></footer></body></html>
