@@ -56,6 +56,21 @@
 .dream thead th{font-weight:bold}
 .dream details p{max-width:72ch;margin:.5rem 0 1rem;color:var(--muted)}
 .dream .jump{color:var(--rust);text-decoration:underline;text-underline-offset:.2em}
+
+#vmod .model{border-top:1px solid var(--line)}
+#vmod .model:last-child{border-bottom:1px solid var(--line)}
+#vmod .model>summary{display:grid;grid-template-columns:minmax(15rem,29%) 1fr auto;gap:1rem;align-items:baseline;color:var(--ink);padding:1rem 0;list-style:none}
+#vmod .model>summary::-webkit-details-marker{display:none}
+#vmod .model>summary span{font-weight:400;color:var(--muted)}
+#vmod .model>summary::after{content:"+";color:var(--rust);font-size:1.3rem;line-height:1}
+#vmod .model[open]>summary::after{content:"−"}
+#vmod .model[open]>summary strong,#vmod .model>summary:hover strong{color:var(--rust)}
+#vmod .model[open]{padding-bottom:.65rem}
+@media(max-width:760px){
+ #vmod .model>summary{grid-template-columns:1fr auto;gap:.25rem .75rem}
+ #vmod .model>summary span{grid-column:1}
+ #vmod .model>summary::after{grid-column:2;grid-row:1}
+}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
 <a class="identity" href="./" aria-label="Aryan Chawan home"><img class="portrait-logo" src="aryan-chawan-avatar.webp" width="38" height="38" alt=""> Aryan Chawan</a>
@@ -119,27 +134,26 @@ setInterval(updateTimeline,60000);
 </nav></section>
 <section class="project-section" id="vmod"><h2>01 · Vehicle modeling</h2>
 <p>I used Python to screen thousands of layouts, then simulated how the aircraft would transition between hover and cruise.</p>
-<dl>
-<div><dt>VMOD 01 · Sizing</dt><dd>I varied wing size, propulsion, battery capacity and pivot placement to check thrust, balance, pitch authority and energy use across the mission.</dd></div>
-<div><dt>VMOD 02 · Pitch response</dt><dd>I simulated the transition to forward flight, varying motor tilt timing, controller gains and center of gravity to see how quickly pitch and altitude settled.</dd></div>
-<div><dt>VMOD 03 · Roll and yaw</dt><dd>I varied wing dihedral and fin size to compare how quickly disturbances died out against the extra mass and drag each change introduced.</dd></div>
-</dl>
-
-<details><summary>Inside the Python model · Energy tradeoffs</summary>
-<p>Extra drag costs power in cruise. Extra mass costs power in hover. I convert both penalties to watt-hours in VMOD 03.</p>
-<pre><code>cruise_W = <span>0.5</span> * a.rho * a.vc**3 * extra_drag_area / <span>0.7</span>
-hover_W = a.hover * ((m / a.mass) ** <span>1.5</span> - 1)
-delta_wh = (
-    a.power_scale * cruise_W * a.cruise_min / <span>60</span>
-    + hover_W * a.hover_s / <span>3600</span>
-)</code></pre></details></section>
-<section class="project-section" id="vmod04">
+<details class="model" id="vmod01">
+<summary><strong>VMOD 01 · Sizing</strong><span>Which layouts could meet the mission requirements?</span></summary>
+<p>I varied wing size, propulsion, battery capacity and pivot placement to check thrust, balance, pitch authority and energy use across the mission.</p>
+</details>
+<details class="model" id="vmod02">
+<summary><strong>VMOD 02 · Pitch response</strong><span>How does the aircraft settle into forward flight?</span></summary>
+<p>I simulated the transition from hover to cruise, varying motor tilt timing, controller gains and center of gravity to see how quickly pitch and altitude settled.</p>
+</details>
+<details class="model" id="vmod03">
+<summary><strong>VMOD 03 · Roll and yaw</strong><span>How much stability can I gain by changing the wing and tail?</span></summary>
+<p>I varied wing dihedral and fin size to compare how quickly disturbances died out against the extra mass and drag each change introduced.</p>
+</details>
+<details class="model" id="vmod04">
+<summary><strong>VMOD 04 · Cruise to hover</strong><span>Can the aircraft return to hover within 30 seconds?</span></summary>
 <p class="eyebrow">Simulation complete · Dec 30, 2026</p>
-<h2>VMOD 04 | Cruise-to-hover transition</h2>
+
 <p>Starting at 17.66 m/s, the 735 g aircraft returned to hover in <strong>17.33 seconds</strong> in simulation, well inside my 30-second limit. It took 133.34 m to stop and lost 85.6 mm of altitude.</p>
 <h3>Fixing the tail controller</h3>
 <p>I limited the lift coefficient I commanded, but the tail still reached an effective coefficient of 0.63 against a 0.55 limit. At a vertical center-of-gravity offset of −5 mm, it reached 0.98. I revised the controller to limit the effective coefficient directly, targeting ±0.52.</p>
-<details><summary>Transition plots and sensitivity checks</summary>
+<h3>Transition plots and sensitivity checks</h3>
 <p>I used an 8° flare over 3.5 seconds and tilted the motors past vertical to brake. The model includes motor lag, actuator rate limits and closed-loop pitch and altitude control.</p>
 <svg class="trace" role="img" aria-label="Simulated speed falls from 17.66 m/s to zero. Motor tilt rises past vertical before settling at 90 degrees." viewBox="0 0 580 334">
 <text x="6" y="24" font-weight="bold">Forward speed (m/s)</text>
@@ -155,7 +169,7 @@ delta_wh = (
 <text x="300" y="329" text-anchor="middle">Time (s)</text></svg>
 <p>The plots show one-second samples. Peak pitch reached 8.01° and motor tilt reached 109.18° of the available 120°. The return used 0.755 Wh before the extra five seconds of hover.</p>
 <p>All 41 vertical center-of-gravity positions within ±5 mm passed at the finer time step. Hover took 16.39–18.26 seconds, and stopping distance ranged from 120.5 to 145.9 m. I’m using 146 m as a preliminary still-air estimate.</p>
-</details>
+
 <h3>How much weight can I add?</h3>
 <p>Even at 950 g, the simulated aircraft could return to hover. The full mission ran out of energy margin much sooner. At 775 g, I had just 0.105 Wh left after setting aside the 10% reserve. At 800 g, I was short by 0.464 Wh.</p>
 <figure class="plot"><svg role="img" aria-label="Mission energy margin after reserve falls from 1.003 Wh at 735 g to minus 4.461 Wh at 950 g, crossing zero between 775 and 800 g." viewBox="0 0 580 374">
@@ -188,7 +202,21 @@ delta_wh = (
 <tr><th scope="row">950 g</th><td>-4.461</td><td>-4.880</td></tr>
 </tbody></table></details>
 <p>That gives me <strong>about 40 g of extra mass</strong> in the modeled budget. Holding hover for five more seconds turns the 775 g case into a 0.221 Wh deficit.</p>
+
+
+</details>
 </section>
+<script>
+function revealModel(){
+  const item = document.getElementById(location.hash.slice(1));
+  if(item?.matches('details.model')) item.open = true;
+}
+window.addEventListener('hashchange',revealModel);
+document.querySelectorAll('a[href^="#vmod0"]').forEach(link => {
+  link.addEventListener('click', () => {document.getElementById(link.hash.slice(1)).open = true});
+});
+revealModel();
+</script>
 <section class="project-section" id="cad">
 <p class="eyebrow">In progress · SolidWorks</p>
 <h2>D1 | Mechanical design &amp; CAD</h2>
