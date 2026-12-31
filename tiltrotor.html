@@ -73,7 +73,7 @@
 }
 .dream #cad thead th:nth-child(n+2){text-align:right}
 .dream #cad td{padding-left:.5rem}
-.dream #spar h2{overflow-wrap:anywhere}
+.dream #spar{scroll-margin-top:6rem}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
 <a class="identity" href="./" aria-label="Aryan Chawan home"><img class="portrait-logo" src="aryan-chawan-avatar.webp" width="38" height="38" alt=""> Aryan Chawan</a>
@@ -144,7 +144,10 @@ setInterval(updateTimeline,60000);
 </details>
 <details class="model" id="vmod01">
 <summary><strong>VMOD 01 · Sizing</strong><span>Can the swept wing meet the cruise requirement?</span></summary>
-<p>I worked backward from the motor pivots to locate the wing roots, then rebalanced the aircraft by moving the battery. The static margin fell from 14.46% to <strong>5.80%</strong>, so center-of-gravity placement matters more.</p><p>At an estimated 728 g, the model predicts 10.045 minutes of cruise at 18.06 m/s. The 25% spar position added just <strong>0.017 g</strong> over the lightest candidate in the model. That difference is smaller than the uncertainty in the hardware estimates, so I chose the alignment.</p>
+<p>The model predicts just over 10 minutes of cruise at 18.06 m/s. I moved the battery to rebalance the swept wing. Static margin fell from 14.46% to 5.80%, making center-of-gravity placement more important.</p>
+<details id="spar"><summary>Revision · Wing sweep &amp; continuous spar · Dec 31</summary>
+<p>The motor pivots sat 39 mm behind the proposed spar. I swept the wings back <strong>4.04°</strong> so each spar runs straight to its pivot at 25% chord. The model put that layout just 0.017 g above the lightest option. I still need to test it under load.</p>
+<figure><a href="./dream-spar.png" target="_blank" rel="noopener"><img src="./dream-spar.png" alt="Three wing plans comparing spar positions at 35%, 25% and 40% of chord. In the middle plan the spar overlaps the dashed quarter-chord line." loading="lazy" style="display:block;width:100%;max-width:660px;height:auto;max-height:none;object-fit:contain"></a><figcaption>Selected layout · Middle row · <a class="jump" href="./dream-spar.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure></details>
 <details><summary>Earlier straight-wing layout · Dec 30</summary><figure><a href="./dream-sizing.png" target="_blank" rel="noopener"><img src="./dream-sizing.png" alt="Top and side views of the wing, motor pivots and center of gravity" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>Top and side views of the wing, motor pivots and center of gravity · <a class="jump" href="./dream-sizing.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure></details>
 </details>
 <details class="model" id="vmod02">
@@ -175,23 +178,19 @@ setInterval(updateTimeline,60000);
 </details>
 </section>
 <script>
-function revealModel(){
-  const item = document.getElementById(location.hash.slice(1));
-  if(item?.matches('details.model')) item.open = true;
+function revealModel(hash){
+  const item = document.getElementById(hash.slice(1));
+  const model = item?.closest('details.model');
+  if (!model) return;
+  model.open = true;
+  if (item.matches('details')) item.open = true;
 }
-window.addEventListener('hashchange',revealModel);
-document.querySelectorAll('a[href^="#vmod0"]').forEach(link => {
-  link.addEventListener('click', () => {document.getElementById(link.hash.slice(1)).open = true});
+window.addEventListener('hashchange', () => revealModel(location.hash));
+document.querySelectorAll('a[href^="#vmod0"], a[href="#spar"]').forEach(link => {
+  link.addEventListener('click', () => revealModel(link.hash));
 });
-revealModel();
+revealModel(location.hash);
 </script>
-<section class="project-section" id="spar">
-<h2>Wing sweep &amp; continuous spar optimization</h2>
-<p>On the straight wing, each motor pivot sat about 39 mm behind the proposed spar. Sweeping the wing back <strong>4.04°</strong> lets a straight spar run from the fuselage to each pivot, a quarter of the way back from the leading edge.</p>
-<figure><a href="./dream-spar.png" target="_blank" rel="noopener"><img src="./dream-spar.png" alt="Three wing plans comparing spar positions at 35%, 25% and 40% of chord. In the middle plan the spar overlaps the dashed quarter-chord line." loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>I chose the middle layout. The spar follows the quarter-chord line all the way to the pivot. · <a class="jump" href="./dream-spar.png" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
-<p>I screened 34,407 geometries in Python and ran detailed checks on 27 candidates. Three passed, including the quarter-chord design. Moving the spar from 35% to 25% of chord changed each transition time by only 0.01 seconds.</p>
-<p>The geometry lines up. I still need to verify how much the spar bends and twists under load.</p>
-</section>
 <section class="project-section" id="cad">
 <p class="eyebrow">In progress · SolidWorks</p>
 <h2>D1 | Mechanical design &amp; CAD</h2>
